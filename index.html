@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clickable iPhone prototype for Penny, with an 18-second auto demo.">
+  <title>Penny interactive prototype</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+/* Hallmark · v2.0.0 · theme: custom (by request) · genre: playful · scope: app · copy: verbatim · surface: absolute · posture: Committed · job: recover subscription spend · signature: Penny morphs from Home into chat · nav: floating pill · footer: none */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, coordinated flight paths need browser verification */
+/* Hallmark · waive 47b · one interactive iPhone frame holds the requested live product prototype */
+/* Hallmark · waive 47c · the product itself is the requested material, not an imitation screenshot */
+/* Hallmark · waive 84 · Penny is a new product prototype with no production app to capture */
+/* Hallmark · waive 29 · the brief explicitly requests a sky-blue radial wash behind Home */
+/* Hallmark · waive 38iii · the brief explicitly requests a blue second headline line */
+/* Hallmark · waive 1 · the brief explicitly requests Inter or SF Pro Display */
+/* Hallmark · waive 80 · Penny is the requested product mascot and carries the interaction */
+/* Hallmark · waive 22 · the brief pins neutral iOS ink and pure white chat surfaces */
+:root {
+  color-scheme: light;
+  --font-sans: Inter, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ink: #0A0A0A;
+  --secondary: #68686E;
+  --muted: #73737B;
+  --line: #E7E7EB;
+  --paper: #FFFFFF;
+  --canvas: #F4F4F1;
+  --soft: #F5F5F7;
+  --soft-blue: #EAF4FF;
+  --sky-wash: #DCEEFF;
+  --sky: #69B7FF;
+  --blue: #0A84FF;
+  --blue-deep: #0868D9;
+  --blue-soft: #E5F1FF;
+  --blue-glow: rgba(10, 132, 255, 0.42);
+  --pink: #E52B75;
+  --magenta: #C51E60;
+  --pink-soft: #FCE7F0;
+  --purple: #8758C7;
+  --purple-soft: #F0E9F8;
+  --yellow: #F2C94C;
+  --mint: #45B97C;
+  --island: #111114;
+  --island-secondary: #A9A9B2;
+  --glass-white: rgba(255, 255, 255, 0.8);
+  --backdrop: rgba(10, 10, 10, 0.2);
+  --touch: rgba(10, 10, 10, 0.12);
+  --touch-border: rgba(255, 255, 255, 0.7);
+  --shadow: rgba(35, 45, 65, 0.12);
+  --penny-shadow: rgba(65, 85, 110, 0.2);
+  --penny-highlight: #FFFFFF;
+  --penny-mid: #F7F9FC;
+  --penny-low: #D9E3ED;
+  --focus: #0A84FF;
+  --space-0: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+* { box-sizing: border-box; font-family: var(--font-sans); }
+html, body { margin: 0; overflow-x: clip; }
+html { background: var(--canvas); caret-color: var(--blue); scrollbar-color: var(--muted) var(--canvas); }
+body { min-width: 320px; min-height: 100dvh; background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+button { border: 0; cursor: pointer; color: inherit; }
+button, [tabindex], input { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button:active { transform: scale(0.97); }
+button:disabled { cursor: default; opacity: 0.5; }
+::selection { background: var(--blue-soft); color: var(--ink); }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 24px; height: 24px; display: block; flex: 0 0 auto; }
+.canvas { min-height: 100dvh; display: grid; place-items: center; padding: var(--space-6) var(--space-4) var(--space-5); }
+.prototype { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.phone-viewport { position: relative; flex: 0 0 auto; }
+.phone-scale { width: 413px; height: 872px; transform-origin: top left; }
+.phone-shell { width: 413px; height: 872px; padding: 10px; border-radius: 62px; background: var(--ink); box-shadow: 0 32px 80px var(--shadow), 0 4px 16px var(--shadow); }
+.phone-screen { position: relative; width: 393px; height: 852px; overflow: hidden; border-radius: 52px; background: var(--paper); isolation: isolate; }
+.status-bar { position: absolute; z-index: 60; top: 0; left: 0; right: 0; height: 54px; padding: var(--space-4) var(--space-6) 0; display: flex; align-items: flex-start; justify-content: space-between; pointer-events: none; color: var(--ink); transition: opacity 200ms ease; }
+.phone-screen.island-expanded .status-bar { opacity: 0; }
+.status-time { min-width: 54px; font-size: 15px; line-height: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.status-icons { display: flex; align-items: center; gap: var(--space-1); height: 22px; }
+.status-icons .icon { width: 18px; height: 18px; }
+.status-icons .battery { width: 25px; height: 18px; }
+.dynamic-island { position: absolute; z-index: 70; top: 11px; left: 50%; width: 126px; height: 37px; border-radius: 24px; background: var(--ink); transform: translateX(-50%); transition: transform 360ms var(--ease-out), opacity 220ms ease; pointer-events: none; }
+.dynamic-island::after { content: ""; position: absolute; top: 9px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--island); box-shadow: inset 0 0 0 2px var(--secondary); }
+.phone-screen.island-expanded .dynamic-island { opacity: 0; transform: translateX(-50%) scale(0.65); }
+.screen { position: absolute; inset: 0; display: none; }
+.screen.active { display: flex; }
+.js .screen { display: flex; flex-direction: column; opacity: 0; transform: translateY(12px) scale(0.99); pointer-events: none; transition: opacity 380ms var(--ease-out), transform 480ms var(--ease-out); }
+.js .screen.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.home-screen { background: radial-gradient(ellipse 95% 56% at 50% 0%, var(--sky-wash) 0%, var(--paper) 76%); }
+.home-topbar { position: absolute; top: 62px; left: var(--space-5); right: var(--space-5); display: flex; justify-content: space-between; align-items: center; }
+.circle-button { position: relative; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--glass-white); box-shadow: 0 4px 16px var(--shadow); transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.notification-dot { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); border: 2px solid var(--paper); }
+.home-content { position: absolute; top: 132px; left: var(--space-6); right: var(--space-6); bottom: 116px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.speech-bubble { position: relative; max-width: 310px; min-height: 46px; display: grid; place-items: center; padding: var(--space-3) var(--space-5); border-radius: 20px; background: var(--glass-white); box-shadow: 0 6px 22px var(--shadow); font-size: 16px; line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; transition: opacity 240ms ease, transform 320ms var(--ease-out); }
+.speech-bubble::after { content: ""; position: absolute; bottom: -7px; left: 50%; width: 16px; height: 16px; background: var(--glass-white); transform: translateX(-50%) rotate(45deg); border-radius: var(--space-0); }
+.home-screen.celebrating .speech-bubble { opacity: 0; transform: translateY(8px) scale(0.96); }
+.penny { position: relative; width: 116px; height: 108px; flex: 0 0 auto; }
+.home-penny { margin-top: var(--space-4); }
+.penny-expression { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(0.96); transition: opacity 220ms ease, transform 360ms var(--ease-out); filter: drop-shadow(0 10px 10px var(--penny-shadow)); }
+.penny[data-expression="neutral"] .penny-neutral, .penny[data-expression="sad"] .penny-sad, .penny[data-expression="joyful"] .penny-joyful { opacity: 1; transform: scale(1); }
+.penny-stop-highlight { stop-color: var(--penny-highlight); }
+.penny-stop-mid { stop-color: var(--penny-mid); }
+.penny-stop-low { stop-color: var(--penny-low); }
+.balance-block { margin-top: var(--space-4); }
+.balance-label { color: var(--secondary); font-size: 14px; line-height: 20px; font-weight: 500; }
+.balance-value { margin-top: var(--space-0); font-size: 42px; line-height: 1.1; font-weight: 700; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.action-row { width: 100%; margin-top: var(--space-7); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.action-button { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: 0; background: none; font-size: 12px; line-height: 16px; font-weight: 600; transition: transform 160ms var(--ease-out); }
+.action-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: var(--glass-white); box-shadow: 0 5px 18px var(--shadow); transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.action-button:active .action-icon { transform: scale(0.94); }
+.floating-nav { position: absolute; left: var(--space-5); right: var(--space-5); bottom: var(--space-5); height: 70px; display: flex; align-items: center; gap: var(--space-3); }
+.nav-pill { flex: 1; height: 66px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; padding: var(--space-2); border-radius: 26px; background: var(--glass-white); box-shadow: 0 8px 28px var(--shadow); backdrop-filter: blur(18px); }
+.nav-button, .search-button { display: grid; place-items: center; background: none; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.nav-button { width: 100%; height: 50px; border-radius: 20px; color: var(--muted); }
+.nav-button.active { color: var(--ink); background: var(--soft); }
+.search-button { width: 62px; height: 62px; flex: 0 0 auto; border-radius: 50%; background: var(--ink); color: var(--paper); box-shadow: 0 8px 24px var(--shadow); }
+.chat-screen { background: var(--paper); padding-top: 60px; }
+.chat-header { height: 66px; flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-5); border-bottom: 1px solid var(--line); background: var(--paper); }
+.chat-avatar { width: 46px; height: 46px; }
+.chat-avatar .penny { width: 46px; height: 44px; }
+.chat-title { font-size: 16px; line-height: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.chat-subtitle { margin-top: var(--space-0); color: var(--secondary); font-size: 12px; line-height: 16px; }
+.chat-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 0 var(--space-4) var(--space-4); }
+.chat-scroll::-webkit-scrollbar { display: none; }
+.chat-hero { padding: var(--space-5) var(--space-2) var(--space-4); transition: opacity 260ms ease, transform 360ms var(--ease-out); }
+.chat-hero.compact { position: absolute; opacity: 0; transform: translateY(-12px) scale(0.98); pointer-events: none; }
+.hero-headline { margin: 0; max-width: 340px; overflow-wrap: break-word; min-width: 0; font-size: 34px; line-height: 1.08; font-weight: 700; letter-spacing: -0.055em; }
+.hero-headline span { display: block; }
+.hero-headline .blue-line { color: var(--blue); }
+.messages { display: flex; flex-direction: column; gap: var(--space-2); }
+.message { max-width: 82%; padding: var(--space-3) var(--space-4); font-size: 15px; line-height: 1.4; letter-spacing: -0.015em; }
+.message.user { align-self: flex-end; color: var(--paper); background: var(--ink); border-radius: 20px 20px var(--space-1) 20px; }
+.message.penny-message { align-self: flex-start; color: var(--ink); background: var(--soft); border-radius: 20px 20px 20px var(--space-1); }
+.js .flow-item { display: none; opacity: 0; transform: translateY(14px) scale(0.98); pointer-events: none; }
+.js .flow-item.visible { display: block; opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.js .review-pill.visible { display: flex; }
+.chart-card, .savings-card { margin-top: var(--space-4); padding: var(--space-4); border: 1px solid var(--line); border-radius: 26px; background: var(--paper); box-shadow: 0 8px 26px var(--shadow); }
+.card-heading { display: flex; align-items: center; gap: var(--space-2); font-size: 13px; line-height: 18px; font-weight: 650; }
+.legend-dot { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; background: var(--pink); }
+.legend-dot.blue { background: var(--blue); }
+.chart-value, .savings-value { margin-top: var(--space-2); font-size: 34px; line-height: 1.05; font-weight: 700; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; transition: color 240ms ease; }
+.chart-subtitle, .savings-timeframe { min-height: 18px; margin-top: var(--space-1); color: var(--secondary); font-size: 12px; line-height: 18px; transition: color 240ms ease; }
+.chart-card.updated .chart-value { color: var(--blue); }
+.chart-card.updated .chart-subtitle, .savings-timeframe { color: var(--blue-deep); }
+.dot-chart { position: relative; height: 142px; margin-top: var(--space-3); border-radius: 16px; touch-action: pan-y; cursor: ew-resize; }
+.chart-columns, .chart-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-1); }
+.chart-columns { height: 116px; }
+.chart-column { position: relative; height: 116px; display: flex; flex-direction: column-reverse; justify-content: flex-start; align-items: center; gap: var(--space-1); padding: var(--space-2) 0; }
+.chart-column::before { content: ""; position: absolute; inset: 0 var(--space-0); border-radius: 999px; background: var(--pink-soft); opacity: 0; transform: scaleY(0.72); transition: opacity 180ms ease, transform 240ms var(--ease-out), background-color 240ms ease; }
+.chart-column.active::before { opacity: 1; transform: scaleY(1); }
+.chart-card.updated .chart-column.dec.active::before { background: var(--blue-soft); }
+.chart-dot { position: relative; z-index: 1; width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--pink); opacity: var(--dot-opacity); transition: transform 360ms var(--ease-out), opacity 360ms ease, background-color 360ms ease; }
+.chart-column.dec .chart-dot.removed { opacity: 0; transform: translateY(-10px) scale(0.45); }
+.chart-column.dec .chart-dot.saved { background: var(--blue); opacity: 1; }
+.chart-months { margin-top: var(--space-2); }
+.chart-month { overflow: hidden; color: var(--muted); font-size: 10px; line-height: 16px; text-align: center; transition: color 180ms ease; }
+.chart-month.active { color: var(--magenta); font-weight: 700; }
+.chart-card.updated .chart-month.dec.active { color: var(--blue-deep); }
+.review-pill { min-height: 76px; margin-top: var(--space-3); display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line); border-radius: 24px; background: var(--paper); box-shadow: 0 6px 22px var(--shadow); }
+.icon-stack { display: flex; align-items: center; flex: 0 0 auto; padding-left: var(--space-2); }
+.sub-icon { position: relative; width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 13px; border: 2px solid var(--paper); }
+.icon-stack .sub-icon { margin-left: calc(var(--space-3) * -1); }
+.sub-icon.pink { color: var(--pink); background: var(--pink-soft); }
+.sub-icon.purple { color: var(--purple); background: var(--purple-soft); }
+.sub-icon.blue { color: var(--blue); background: var(--blue-soft); }
+.sub-icon .icon { width: 21px; height: 21px; transition: opacity 200ms ease; }
+.review-label { flex: 1; min-width: 0; font-size: 12px; line-height: 18px; font-weight: 650; white-space: nowrap; }
+.review-saving { display: none; color: var(--blue-deep); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.primary-button { min-height: 48px; padding: 0 var(--space-5); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; transition: transform 160ms var(--ease-out), opacity 160ms ease, background-color 200ms ease; }
+.review-pill.canceled .sub-icon { filter: grayscale(1); opacity: 0.35; }
+.review-pill.canceled .review-saving { display: block; }
+.review-pill.canceled #review-button { display: none; }
+.savings-card { margin-bottom: var(--space-2); }
+.savings-bars { height: 104px; margin-top: var(--space-4); display: flex; align-items: flex-end; gap: var(--space-1); }
+.savings-bar { position: relative; flex: 1; height: 96px; overflow: hidden; border-radius: 999px; background: var(--soft); }
+.savings-bar-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to top, var(--blue-deep), var(--sky)); transform: scaleY(0); transform-origin: bottom; transition: transform 360ms var(--ease-out); }
+.savings-slider { width: 100%; height: 44px; margin: var(--space-2) 0 0; padding: 0; appearance: none; background: none; cursor: pointer; }
+.savings-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--line); }
+.savings-slider::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10px; appearance: none; border: 3px solid var(--paper); border-radius: 50%; background: var(--blue); box-shadow: 0 2px 8px var(--shadow); }
+.savings-slider::-moz-range-track { height: 4px; border-radius: 999px; background: var(--line); }
+.savings-slider::-moz-range-thumb { width: 18px; height: 18px; border: 3px solid var(--paper); border-radius: 50%; background: var(--blue); box-shadow: 0 2px 8px var(--shadow); }
+.savings-card .primary-button { width: 100%; margin-top: var(--space-2); }
+.composer { flex: 0 0 auto; padding: var(--space-2) var(--space-4) var(--space-4); background: var(--paper); }
+.quick-replies { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; padding: var(--space-0) var(--space-0) var(--space-2); }
+.quick-replies::-webkit-scrollbar { display: none; }
+.reply-chip { min-height: 44px; flex: 0 0 auto; padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease; }
+.reply-chip.pressed, .primary-button.pressed, .circle-button.pressed, .nav-button.pressed, .search-button.pressed { transform: scale(0.95); }
+.message-field { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-2) 0 var(--space-5); border-radius: 999px; background: var(--soft); color: var(--secondary); font-size: 15px; text-align: left; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.mic-button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 2px 8px var(--shadow); }
+.sheet-layer { position: absolute; z-index: 40; inset: 0; display: none; }
+.js .sheet-layer { display: block; opacity: 0; pointer-events: none; transition: opacity 280ms ease; }
+.js .sheet-layer.open { opacity: 1; pointer-events: auto; }
+.sheet-backdrop { position: absolute; inset: 0; background: var(--backdrop); backdrop-filter: blur(12px); }
+.review-sheet { position: absolute; left: 0; right: 0; bottom: 0; min-height: 570px; padding: var(--space-3) var(--space-5) var(--space-6); border-radius: 34px 34px 0 0; background: var(--paper); box-shadow: 0 -12px 40px var(--shadow); transform: translateY(100%); transition: transform 480ms var(--ease-drawer); touch-action: pan-y; }
+.sheet-layer.open .review-sheet { transform: translateY(0); }
+.sheet-handle { width: 44px; height: 22px; margin: 0 auto var(--space-4); display: grid; place-items: center; padding: 0; background: none; cursor: grab; touch-action: none; }
+.sheet-handle::before { content: ""; width: 40px; height: 5px; border-radius: 999px; background: var(--line); }
+.sheet-penny { position: absolute; top: -72px; left: 50%; width: 96px; height: 90px; transform: translateX(-50%); }
+.sheet-headline { margin: var(--space-2) 0 var(--space-5); overflow-wrap: break-word; min-width: 0; font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -0.045em; text-align: center; }
+.sheet-headline span { display: block; }
+.sheet-headline .pink-line { color: var(--pink); }
+.review-list { display: flex; flex-direction: column; }
+.review-row { min-height: 76px; display: flex; align-items: center; gap: var(--space-3); border-bottom: 1px solid var(--line); }
+.review-row:last-child { border-bottom: 0; }
+.review-row .sub-icon { width: 46px; height: 46px; border: 0; border-radius: 15px; }
+.check-badge { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--blue); color: var(--paper); opacity: 0; transform: scale(0.72); transition: opacity 220ms ease, transform 320ms var(--ease-out); }
+.review-row.canceled .check-badge { opacity: 1; transform: scale(1); }
+.review-row.canceled .sub-icon > .icon { opacity: 0.12; }
+.review-row-copy { flex: 1; min-width: 0; }
+.review-row-title { font-size: 15px; line-height: 20px; font-weight: 650; letter-spacing: -0.02em; }
+.review-row-subtitle { min-height: 17px; margin-top: var(--space-0); color: var(--secondary); font-size: 12px; line-height: 17px; transition: color 200ms ease; }
+.review-row.canceled .review-row-subtitle { color: var(--blue-deep); }
+.review-price { min-width: 66px; font-size: 15px; line-height: 20px; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.cancel-button { width: 100%; min-height: 54px; margin-top: var(--space-5); font-size: 16px; }
+.island-card { position: absolute; z-index: 90; top: 10px; left: 50%; width: 356px; height: 196px; overflow: hidden; border-radius: 34px; background: var(--island); color: var(--paper); box-shadow: 0 18px 44px var(--shadow); opacity: 0; transform: translateX(-50%) translateY(-12px) scale(0.72, 0.3); transform-origin: top center; pointer-events: none; transition: transform 520ms var(--ease-spring), opacity 240ms ease; }
+.island-card.open { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+.island-state { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: translateY(10px); transition: opacity 260ms ease, transform 360ms var(--ease-out); }
+.island-state.active { opacity: 1; transform: translateY(0); }
+.island-penny { width: 62px; height: 58px; }
+.island-penny .penny-expression { filter: none; }
+.island-label { margin-top: var(--space-1); color: var(--island-secondary); font-size: 12px; line-height: 16px; }
+.island-value { margin-top: var(--space-0); font-size: 34px; line-height: 1; font-weight: 700; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.island-check { display: flex; align-items: center; gap: var(--space-1); margin-top: var(--space-2); color: var(--sky); font-size: 12px; line-height: 16px; font-weight: 600; }
+.island-check .icon { width: 16px; height: 16px; }
+.flight-layer, .confetti-layer { position: absolute; z-index: 80; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti-layer { z-index: 85; }
+.penny-flight { position: absolute; margin: 0; z-index: 2; }
+.flight-icon { position: absolute; margin: 0; border: 0; transform-origin: center; }
+.confetti-piece { position: absolute; width: 4px; height: 10px; border-radius: 999px; opacity: 0; }
+.confetti-piece.pink { background: var(--pink); }
+.confetti-piece.blue { background: var(--blue); }
+.confetti-piece.yellow { background: var(--yellow); }
+.confetti-piece.purple { background: var(--purple); }
+.confetti-piece.mint { background: var(--mint); }
+.saving-coin { position: absolute; z-index: 88; width: 46px; height: 46px; display: grid; place-items: center; border: 3px solid var(--paper); border-radius: 50%; background: linear-gradient(145deg, var(--sky), var(--blue-deep)); color: var(--paper); box-shadow: 0 0 24px var(--blue-glow), 0 8px 20px var(--shadow); font-size: 22px; font-weight: 700; pointer-events: none; }
+.touch-indicator { position: absolute; z-index: 100; width: 46px; height: 46px; border: 1px solid var(--touch-border); border-radius: 50%; background: var(--touch); box-shadow: 0 2px 12px var(--shadow); backdrop-filter: blur(4px); opacity: 0; transform: translate(-50%, -50%) scale(0.75); pointer-events: none; }
+.demo-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: var(--space-1); border: 1px solid var(--line); border-radius: 999px; background: var(--glass-white); box-shadow: 0 6px 22px var(--shadow); backdrop-filter: blur(16px); }
+.demo-button { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 0 var(--space-3); border-radius: 999px; background: none; color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 650; white-space: nowrap; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.demo-button:hover { background: var(--soft); }
+.demo-button .icon { width: 18px; height: 18px; }
+.demo-progress { width: 92px; height: 4px; margin: 0 var(--space-2); overflow: hidden; border-radius: 999px; background: var(--line); }
+.demo-progress-fill { width: 100%; height: 100%; border-radius: inherit; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+.demo-time { min-width: 58px; padding-right: var(--space-3); color: var(--secondary); font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .circle-button:hover, .action-button:hover .action-icon { background: var(--paper); transform: translateY(-2px); }
+  .reply-chip:hover { background: var(--soft); border-color: var(--muted); }
+  .nav-button:hover { color: var(--ink); }
+}
+@media (max-width: 480px) {
+  .canvas { padding: var(--space-3) var(--space-2) var(--space-3); }
+  .prototype { gap: var(--space-3); }
+  .demo-progress { width: 56px; }
+  .demo-time { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+  </style>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="penny-body-gradient" x1="0" y1="0" x2="0" y2="1">
+        <stop class="penny-stop-highlight" offset="0%"></stop><stop class="penny-stop-mid" offset="52%"></stop><stop class="penny-stop-low" offset="100%"></stop>
+      </linearGradient>
+      <symbol id="penny-neutral" viewBox="0 0 120 112">
+        <path d="M60 8C70 2 82 8 84 18C96 14 108 24 104 36C116 44 112 60 102 66C106 80 94 92 82 88C74 102 56 104 46 94C32 100 18 88 20 76C8 68 8 52 18 44C14 30 28 18 40 22C44 12 52 8 60 8Z" fill="url(#penny-body-gradient)"></path>
+        <ellipse cx="60" cy="86" rx="35" ry="13" fill="var(--penny-low)" opacity="0.28"></ellipse>
+        <rect x="42" y="48" width="11" height="19" rx="5.5" fill="var(--ink)"></rect><rect x="67" y="48" width="11" height="19" rx="5.5" fill="var(--ink)"></rect>
+        <circle cx="45" cy="52" r="2" fill="var(--paper)"></circle><circle cx="70" cy="52" r="2" fill="var(--paper)"></circle>
+        <path d="M55 76Q60 79 65 76" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="penny-sad" viewBox="0 0 120 112">
+        <path d="M60 10C70 10 78 16 84 24L102 52C110 64 106 78 94 84L72 96C64 100 56 100 48 96L26 84C14 78 10 64 18 52L36 24C42 16 50 10 60 10Z" fill="url(#penny-body-gradient)"></path>
+        <ellipse cx="60" cy="84" rx="34" ry="14" fill="var(--penny-low)" opacity="0.34"></ellipse>
+        <path d="M39 43L51 47M69 47L81 43" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"></path>
+        <rect x="42" y="51" width="11" height="18" rx="5.5" fill="var(--ink)"></rect><rect x="67" y="51" width="11" height="18" rx="5.5" fill="var(--ink)"></rect>
+        <circle cx="45" cy="55" r="2" fill="var(--paper)"></circle><circle cx="70" cy="55" r="2" fill="var(--paper)"></circle>
+        <path d="M54 80Q60 75 66 80" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="penny-joyful" viewBox="0 0 120 112">
+        <path d="M60 8C70 2 82 8 84 18C96 14 108 24 104 36C116 44 112 60 102 66C106 80 94 92 82 88C74 102 56 104 46 94C32 100 18 88 20 76C8 68 8 52 18 44C14 30 28 18 40 22C44 12 52 8 60 8Z" fill="url(#penny-body-gradient)"></path>
+        <ellipse cx="60" cy="86" rx="35" ry="13" fill="var(--penny-low)" opacity="0.28"></ellipse>
+        <path d="M40 59Q47 49 54 59M66 59Q73 49 80 59" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"></path>
+        <path d="M51 74Q60 84 69 74" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 7H19M5 12H19M5 17H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2ZM10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-split" viewBox="0 0 24 24"><path d="M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM10 10l4 3M14 9l-4 4M5 20v-2a4 4 0 0 1 4-4M15 6h4a4 4 0 0 1 4 4v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"></rect><path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-penny" viewBox="0 0 24 24"><path d="M12 2c2-1 4 1 4 3 3-1 6 2 5 5 3 2 2 6 0 7 1 3-3 5-5 4-2 3-6 2-7 0-3 1-6-2-5-5-3-2-2-6 0-7-1-3 3-6 5-5 1-2 2-3 3-2Z" fill="currentColor"></path></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V12M12 20V4M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"></path></symbol>
+      <symbol id="i-runner" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2" fill="currentColor"></circle><path d="m11 8 3 2 3-1M11 8l-3 5-4 1M14 10l-2 5 4 3M12 15l-5 5M17 21l-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-1-9 6 6 0 0 1 11-2 5.5 5.5 0 0 1 1 11H7Z" fill="currentColor"></path></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 10V4m0 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-cellular" viewBox="0 0 20 20"><path d="M3 15v2M7 11v6M11 7v10M15 3v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></symbol>
+      <symbol id="i-wifi" viewBox="0 0 20 20"><path d="M2 7a12 12 0 0 1 16 0M5 10a8 8 0 0 1 10 0M8 13a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="10" cy="16" r="1.3" fill="currentColor"></circle></symbol>
+      <symbol id="i-battery" viewBox="0 0 28 20"><rect x="1" y="4" width="23" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="4" y="7" width="16" height="6" rx="1.5" fill="currentColor"></rect><path d="M26 8v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></symbol>
+    </defs>
+  </svg>
+  <main class="canvas">
+    <div class="prototype" id="prototype">
+      <div class="phone-viewport" id="phone-viewport"><div class="phone-scale" id="phone-scale"><div class="phone-shell" id="phone-shell"><div class="phone-screen" id="phone-screen">
+        <div class="status-bar" aria-hidden="true"><span class="status-time">9:41</span><div class="status-icons"><svg class="icon"><use href="#i-cellular"></use></svg><svg class="icon"><use href="#i-wifi"></use></svg><svg class="icon battery"><use href="#i-battery"></use></svg></div></div>
+        <div class="dynamic-island" aria-hidden="true"></div>
+        <section class="screen home-screen active" id="home-screen" aria-label="Penny home">
+          <div class="home-topbar"><button class="circle-button" type="button" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button><button class="circle-button" type="button" aria-label="Notifications"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span class="notification-dot" aria-hidden="true"></span></button></div>
+          <div class="home-content">
+            <div class="speech-bubble" id="home-bubble" role="status">Morning, Sam!</div>
+            <div class="penny home-penny" id="home-penny" data-expression="neutral" aria-hidden="true"><svg class="penny-expression penny-neutral" viewBox="0 0 120 112"><use href="#penny-neutral"></use></svg><svg class="penny-expression penny-sad" viewBox="0 0 120 112"><use href="#penny-sad"></use></svg><svg class="penny-expression penny-joyful" viewBox="0 0 120 112"><use href="#penny-joyful"></use></svg></div>
+            <div class="balance-block"><div class="balance-label">Spendable</div><div class="balance-value" id="balance-value">$4,218.40</div></div>
+            <div class="action-row">
+              <button class="action-button" type="button"><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span><span>Add</span></button>
+              <button class="action-button" type="button"><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></span><span>Send</span></button>
+              <button class="action-button" type="button"><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-split"></use></svg></span><span>Split</span></button>
+              <button class="action-button" type="button"><span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-cards"></use></svg></span><span>Cards</span></button>
+            </div>
+          </div>
+          <nav class="floating-nav" aria-label="Main navigation"><div class="nav-pill">
+            <button class="nav-button active" id="nav-home" type="button" aria-label="Home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></button>
+            <button class="nav-button" id="nav-penny" type="button" aria-label="Ask Penny"><svg class="icon" aria-hidden="true"><use href="#i-penny"></use></svg></button>
+            <button class="nav-button" id="nav-chart" type="button" aria-label="Spending chart"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></button>
+          </div><button class="search-button" id="nav-search" type="button" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></button></nav>
+        </section>
+        <section class="screen chat-screen" id="chat-screen" aria-label="Chat with Penny" aria-hidden="true">
+          <header class="chat-header"><div class="chat-avatar"><div class="penny" id="chat-penny" data-expression="neutral" aria-hidden="true"><svg class="penny-expression penny-neutral" viewBox="0 0 120 112"><use href="#penny-neutral"></use></svg><svg class="penny-expression penny-sad" viewBox="0 0 120 112"><use href="#penny-sad"></use></svg><svg class="penny-expression penny-joyful" viewBox="0 0 120 112"><use href="#penny-joyful"></use></svg></div></div><div><div class="chat-title">Penny</div><div class="chat-subtitle">Today 9:41</div></div></header>
+          <div class="chat-scroll" id="chat-scroll">
+            <div class="chat-hero" id="chat-hero"><h1 class="hero-headline"><span>Ask me anything</span><span class="blue-line">about your money.</span></h1></div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+            <section class="chart-card flow-item" id="chart-card" aria-label="Subscriptions chart">
+              <div class="card-heading"><span class="legend-dot" aria-hidden="true"></span><span>Subscriptions</span></div><div class="chart-value" id="chart-value">$96</div><div class="chart-subtitle" id="chart-subtitle">a month, 4× January</div>
+              <div class="dot-chart" id="dot-chart" role="slider" tabindex="0" aria-label="Subscription spending by month" aria-valuemin="0" aria-valuemax="11" aria-valuenow="11" aria-valuetext="December, $96"><div class="chart-columns" id="chart-columns"></div><div class="chart-months" id="chart-months"></div></div>
+            </section>
+            <section class="review-pill flow-item" id="review-pill" aria-label="Unused subscriptions">
+              <div class="icon-stack" aria-hidden="true"><span class="sub-icon pink"><svg class="icon"><use href="#i-play"></use></svg></span><span class="sub-icon purple"><svg class="icon"><use href="#i-runner"></use></svg></span><span class="sub-icon blue"><svg class="icon"><use href="#i-cloud"></use></svg></span></div>
+              <span class="review-label" id="review-label">3 you never open</span><span class="review-saving">−$61</span><button class="primary-button" id="review-button" type="button">Review</button>
+            </section>
+            <section class="savings-card flow-item" id="savings-card" aria-label="Savings projection">
+              <div class="card-heading"><span class="legend-dot blue" aria-hidden="true"></span><span>Savings at 4%</span></div><div class="savings-value" id="savings-value">$746</div><div class="savings-timeframe" id="savings-timeframe">1 year</div>
+              <div class="savings-bars" id="savings-bars" aria-hidden="true"></div><input class="savings-slider" id="savings-slider" type="range" min="1" max="5" step="0.25" value="1" aria-label="Savings timeframe in years" aria-valuetext="1 year"><button class="primary-button" id="start-saving" type="button">Start saving</button>
+            </section>
+          </div>
+          <div class="composer"><div class="quick-replies" id="quick-replies" aria-label="Quick replies"><button class="reply-chip" type="button" data-reply="Where does it all go?">Where does it all go?</button><button class="reply-chip" type="button" data-reply="Split dinner">Split dinner</button></div><button class="message-field" id="message-field" type="button" aria-label="Message Penny. Choose a quick reply."><span>Message Penny</span><span class="mic-button"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg></span></button></div>
+        </section>
+        <div class="sheet-layer" id="sheet-layer" aria-hidden="true"><div class="sheet-backdrop" id="sheet-backdrop"></div>
+          <section class="review-sheet" id="review-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+            <button class="sheet-handle" id="sheet-handle" type="button" aria-label="Dismiss review sheet"></button>
+            <div class="penny sheet-penny" id="sheet-penny" data-expression="sad" aria-hidden="true"><svg class="penny-expression penny-neutral" viewBox="0 0 120 112"><use href="#penny-neutral"></use></svg><svg class="penny-expression penny-sad" viewBox="0 0 120 112"><use href="#penny-sad"></use></svg><svg class="penny-expression penny-joyful" viewBox="0 0 120 112"><use href="#penny-joyful"></use></svg></div>
+            <h2 class="sheet-headline" id="sheet-title"><span>You stopped watching.</span><span class="pink-line">They kept charging.</span></h2>
+            <div class="review-list">
+              <div class="review-row" data-price="15.99"><span class="sub-icon pink"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span class="check-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></span><div class="review-row-copy"><div class="review-row-title">Movie nights</div><div class="review-row-subtitle">Last opened Sep 14</div></div><div class="review-price">$15.99</div></div>
+              <div class="review-row" data-price="29.99"><span class="sub-icon purple"><svg class="icon" aria-hidden="true"><use href="#i-runner"></use></svg><span class="check-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></span><div class="review-row-copy"><div class="review-row-title">Home workouts</div><div class="review-row-subtitle">Last opened Jul 2</div></div><div class="review-price">$29.99</div></div>
+              <div class="review-row" data-price="15.02"><span class="sub-icon blue"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg><span class="check-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></span><div class="review-row-copy"><div class="review-row-title">Extra storage</div><div class="review-row-subtitle">2% full</div></div><div class="review-price">$15.02</div></div>
+            </div>
+            <button class="primary-button cancel-button" id="cancel-all" type="button">Cancel all three</button>
+          </section>
+        </div>
+        <div class="island-card" id="island-card" aria-hidden="true">
+          <div class="island-state active" id="island-month"><div class="penny island-penny" data-expression="joyful" aria-hidden="true"><svg class="penny-expression penny-neutral" viewBox="0 0 120 112"><use href="#penny-neutral"></use></svg><svg class="penny-expression penny-sad" viewBox="0 0 120 112"><use href="#penny-sad"></use></svg><svg class="penny-expression penny-joyful" viewBox="0 0 120 112"><use href="#penny-joyful"></use></svg></div><div class="island-label">Back every month</div><div class="island-value">$61</div><div class="island-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>3 cancelled</span></div></div>
+          <div class="island-state" id="island-year"><div class="penny island-penny" data-expression="joyful" aria-hidden="true"><svg class="penny-expression penny-neutral" viewBox="0 0 120 112"><use href="#penny-neutral"></use></svg><svg class="penny-expression penny-sad" viewBox="0 0 120 112"><use href="#penny-sad"></use></svg><svg class="penny-expression penny-joyful" viewBox="0 0 120 112"><use href="#penny-joyful"></use></svg></div><div class="island-label">Back every year</div><div class="island-value">$732</div><div class="island-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>3 cancelled</span></div></div>
+        </div>
+        <div class="flight-layer" id="flight-layer" aria-hidden="true"></div><div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div><div class="touch-indicator" id="touch-indicator" aria-hidden="true"></div>
+      </div></div></div></div>
+      <div class="demo-controls" id="demo-controls" aria-label="Demo controls">
+        <button class="demo-button" id="demo-toggle" type="button" aria-label="Pause auto demo"><svg class="icon" aria-hidden="true"><use id="demo-toggle-icon" href="#i-pause"></use></svg><span id="demo-toggle-label">Pause demo</span></button>
+        <div class="demo-progress" aria-hidden="true"><div class="demo-progress-fill" id="demo-progress-fill"></div></div><span class="demo-time" id="demo-time">0s / 18s</span>
+        <button class="demo-button" id="demo-replay" type="button" aria-label="Replay auto demo"><svg class="icon" aria-hidden="true"><use href="#i-replay"></use></svg></button>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const phoneScreen = $('#phone-screen'), phoneShell = $('#phone-shell');
+      const homeScreen = $('#home-screen'), chatScreen = $('#chat-screen');
+      const homePenny = $('#home-penny'), chatPenny = $('#chat-penny'), sheetPenny = $('#sheet-penny');
+      const homeBubble = $('#home-bubble'), balanceValue = $('#balance-value');
+      const chatScroll = $('#chat-scroll'), chatHero = $('#chat-hero'), messages = $('#messages'), quickReplies = $('#quick-replies');
+      const chartCard = $('#chart-card'), chartValue = $('#chart-value'), chartSubtitle = $('#chart-subtitle'), dotChart = $('#dot-chart');
+      const reviewPill = $('#review-pill'), reviewButton = $('#review-button'), reviewLabel = $('#review-label');
+      const sheetLayer = $('#sheet-layer'), reviewSheet = $('#review-sheet'), cancelAllButton = $('#cancel-all');
+      const islandCard = $('#island-card'), islandMonth = $('#island-month'), islandYear = $('#island-year');
+      const flightLayer = $('#flight-layer'), confettiLayer = $('#confetti-layer'), touchIndicator = $('#touch-indicator');
+      const savingsCard = $('#savings-card'), savingsValue = $('#savings-value'), savingsTimeframe = $('#savings-timeframe');
+      const savingsSlider = $('#savings-slider'), savingsBars = $('#savings-bars'), startSavingButton = $('#start-saving');
+      const demoToggle = $('#demo-toggle'), demoToggleIcon = $('#demo-toggle-icon'), demoToggleLabel = $('#demo-toggle-label');
+      const demoProgress = $('#demo-progress-fill'), demoTime = $('#demo-time');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const monthShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const values = [24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 96];
+      const loopDuration = 18000, numberFrames = new Map();
+      let generation = 0, auto = false, autoFrame = 0, loopStart = 0, eventIndex = 0, isAutoAction = false;
+      let chartIndex = 11, chartCanceled = false, scrubbingChart = false, sheetDrag = null;
+      const state = { screen: 'home', whereSent: false, sheetOpen: false, canceling: false, canceled: false, saveSent: false, saving: false };
+      const wait = ms => new Promise(resolve => setTimeout(resolve, reducedMotion.matches ? 0 : ms));
+      const valid = token => token === generation;
+      const money = (value, decimals = 0) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+      const numericValue = element => Number(element.textContent.replace(/[^0-9.-]/g, '')) || 0;
+      const screenRect = element => {
+        const rect = element.getBoundingClientRect(), parent = phoneScreen.getBoundingClientRect();
+        const scale = parent.width / phoneScreen.offsetWidth;
+        return { left: (rect.left - parent.left) / scale, top: (rect.top - parent.top) / scale, width: rect.width / scale, height: rect.height / scale, cx: (rect.left - parent.left + rect.width / 2) / scale, cy: (rect.top - parent.top + rect.height / 2) / scale };
+      };
+      function animateNumber(element, target, decimals = 0, duration = 650) {
+        const previous = numberFrames.get(element);
+        if (previous) cancelAnimationFrame(previous);
+        const from = numericValue(element), token = generation;
+        if (reducedMotion.matches || duration === 0 || from === target) { element.textContent = money(target, decimals); return; }
+        const started = performance.now();
+        const tick = now => {
+          if (!valid(token)) return;
+          const progress = Math.min(1, (now - started) / duration), eased = 1 - Math.pow(1 - progress, 4);
+          element.textContent = money(from + (target - from) * eased, decimals);
+          if (progress < 1) numberFrames.set(element, requestAnimationFrame(tick)); else numberFrames.delete(element);
+        };
+        numberFrames.set(element, requestAnimationFrame(tick));
+      }
+      function setExpression(element, expression) { element.dataset.expression = expression; }
+      function swapText(element, text) {
+        element.textContent = text;
+        if (!reducedMotion.matches) element.animate([{ opacity: 0.35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      }
+      function showTouch(x, y) {
+        if (reducedMotion.matches) return;
+        touchIndicator.style.left = `${x}px`; touchIndicator.style.top = `${y}px`;
+        touchIndicator.getAnimations().forEach(animation => animation.cancel());
+        touchIndicator.animate([{ opacity: 0, transform: 'translate(-50%, -50%) scale(0.72)' }, { opacity: 0.62, transform: 'translate(-50%, -50%) scale(0.94)', offset: 0.35 }, { opacity: 0, transform: 'translate(-50%, -50%) scale(1.18)' }], { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      }
+      function showElementTouch(element) { const rect = screenRect(element); showTouch(rect.cx, rect.cy); }
+      function burstConfetti(target, count = 20) {
+        if (reducedMotion.matches) return;
+        const rect = screenRect(target), colors = ['pink', 'blue', 'yellow', 'purple', 'mint'];
+        for (let index = 0; index < count; index += 1) {
+          const piece = document.createElement('i'), angle = (Math.PI * 2 * index) / count + Math.random() * 0.35, distance = 42 + Math.random() * 58;
+          piece.className = `confetti-piece ${colors[index % colors.length]}`;
+          piece.style.left = `${rect.cx}px`; piece.style.top = `${rect.cy}px`;
+          piece.style.setProperty('--dx', `${Math.cos(angle) * distance}px`); piece.style.setProperty('--dy', `${Math.sin(angle) * distance - 24}px`); piece.style.setProperty('--rot', `${Math.round(Math.random() * 240 - 120)}deg`);
+          confettiLayer.appendChild(piece);
+          const animation = piece.animate([{ opacity: 0, transform: 'translate(-50%, -50%) scale(0.8) rotate(0deg)' }, { opacity: 1, transform: 'translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot))', offset: 0.55 }, { opacity: 0, transform: 'translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 18px)) scale(0.85) rotate(var(--rot))' }], { duration: 850 + Math.random() * 350, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+          animation.finished.finally(() => piece.remove()).catch(() => {});
+        }
+      }
+      function buildChart() {
+        const columns = $('#chart-columns'), labels = $('#chart-months');
+        values.forEach((value, index) => {
+          const column = document.createElement('div'); column.className = `chart-column${index === 11 ? ' dec' : ''}`; column.dataset.index = index;
+          const count = Math.round(value / 8);
+          for (let dotIndex = 0; dotIndex < count; dotIndex += 1) {
+            const dot = document.createElement('span'); dot.className = 'chart-dot'; dot.style.setProperty('--dot-opacity', String(0.2 + index * 0.065)); column.appendChild(dot);
+          }
+          columns.appendChild(column);
+          const label = document.createElement('span'); label.className = `chart-month${index === 11 ? ' dec' : ''}`; label.textContent = monthShort[index]; labels.appendChild(label);
+        });
+        setChartActive(11, false);
+      }
+      function buildSavingsBars() {
+        for (let index = 0; index < 12; index += 1) {
+          const bar = document.createElement('div'); bar.className = 'savings-bar';
+          const fill = document.createElement('div'); fill.className = 'savings-bar-fill'; bar.appendChild(fill); savingsBars.appendChild(bar);
+        }
+      }
+      function setChartActive(index, animate = true) {
+        chartIndex = Math.max(0, Math.min(11, index));
+        $$('.chart-column').forEach((column, columnIndex) => column.classList.toggle('active', columnIndex === chartIndex));
+        $$('.chart-month').forEach((label, labelIndex) => label.classList.toggle('active', labelIndex === chartIndex));
+        const value = chartCanceled && chartIndex === 11 ? 35 : values[chartIndex];
+        if (animate) animateNumber(chartValue, value, 0, 220); else chartValue.textContent = money(value);
+        if (chartCanceled && chartIndex === 11) chartSubtitle.textContent = 'a month from now on';
+        else if (animate) chartSubtitle.textContent = months[chartIndex];
+        else chartSubtitle.textContent = 'a month, 4× January';
+        dotChart.setAttribute('aria-valuenow', String(chartIndex)); dotChart.setAttribute('aria-valuetext', `${months[chartIndex]}, ${money(value)}`);
+      }
+      function chartIndexFromPointer(event) {
+        const rect = dotChart.getBoundingClientRect(), ratio = Math.max(0, Math.min(0.999, (event.clientX - rect.left) / rect.width));
+        return Math.floor(ratio * 12);
+      }
+      function reveal(element) {
+        element.inert = false;
+        element.classList.add('visible');
+        if (!reducedMotion.matches) element.animate([{ opacity: 0, transform: 'translateY(14px) scale(0.98)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      }
+      function scrollToElement(element) {
+        const scrollRect = chatScroll.getBoundingClientRect(), elementRect = element.getBoundingClientRect();
+        let top = chatScroll.scrollTop;
+        if (elementRect.top < scrollRect.top + 12 || elementRect.height > scrollRect.height - 24) top += elementRect.top - scrollRect.top - 12;
+        else if (elementRect.bottom > scrollRect.bottom - 12) top += elementRect.bottom - scrollRect.bottom + 12;
+        chatScroll.scrollTo({ top: Math.max(0, top), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      }
+      function addMessage(text, kind) {
+        const message = document.createElement('div'); message.className = `message ${kind}`; message.textContent = text; messages.appendChild(message);
+        if (!reducedMotion.matches) message.animate([{ opacity: 0, transform: 'translateY(8px) scale(0.96)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+        requestAnimationFrame(() => chatScroll.scrollTo({ top: chatScroll.scrollHeight, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
+        return message;
+      }
+      function setReplies(replies) {
+        quickReplies.replaceChildren();
+        replies.forEach(reply => {
+          const button = document.createElement('button'); button.className = 'reply-chip'; button.type = 'button'; button.dataset.reply = reply; button.textContent = reply; quickReplies.appendChild(button);
+        });
+      }
+      async function flyPenny(source, target, token) {
+        if (reducedMotion.matches) return;
+        const from = screenRect(source), to = screenRect(target), clone = source.cloneNode(true);
+        clone.removeAttribute('id'); clone.classList.add('penny-flight');
+        clone.style.left = `${from.left}px`; clone.style.top = `${from.top}px`; clone.style.width = `${from.width}px`; clone.style.height = `${from.height}px`;
+        flightLayer.appendChild(clone); source.style.visibility = 'hidden'; target.style.visibility = 'hidden';
+        const scale = Math.min(to.width / from.width, to.height / from.height);
+        const dx = to.left - from.left + (to.width - from.width * scale) / 2, dy = to.top - from.top + (to.height - from.height * scale) / 2;
+        const animation = clone.animate([{ transform: 'translate(0, 0) scale(1)', opacity: 1 }, { transform: `translate(${dx * 0.45}px, ${dy * 0.7 - 18}px) scale(${(1 + scale) / 2})`, opacity: 1, offset: 0.55 }, { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 1 }], { duration: 680, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' });
+        try { await animation.finished; } catch {}
+        if (!valid(token)) return;
+        clone.remove(); source.style.visibility = ''; target.style.visibility = '';
+      }
+      async function openChat() {
+        if (state.screen === 'chat') return;
+        const token = generation, expression = homePenny.dataset.expression;
+        setExpression(chatPenny, expression); state.screen = 'chat';
+        homeScreen.classList.remove('active'); homeScreen.setAttribute('aria-hidden', 'true'); homeScreen.inert = true; chatScreen.classList.add('active'); chatScreen.setAttribute('aria-hidden', 'false'); chatScreen.inert = false;
+        $('#nav-home').classList.remove('active'); $('#nav-home').removeAttribute('aria-current'); $('#nav-penny').classList.add('active'); $('#nav-penny').setAttribute('aria-current', 'page');
+        await flyPenny(homePenny, chatPenny, token);
+        if (valid(token)) setExpression(chatPenny, 'neutral');
+      }
+      function showHome(expression = 'neutral', celebrating = false) {
+        state.screen = 'home'; chatScreen.classList.remove('active'); chatScreen.setAttribute('aria-hidden', 'true'); chatScreen.inert = true; homeScreen.classList.add('active'); homeScreen.setAttribute('aria-hidden', 'false'); homeScreen.inert = false;
+        homeScreen.classList.toggle('celebrating', celebrating); setExpression(homePenny, expression);
+        $('#nav-penny').classList.remove('active'); $('#nav-penny').removeAttribute('aria-current'); $('#nav-chart').classList.remove('active'); $('#nav-home').classList.add('active'); $('#nav-home').setAttribute('aria-current', 'page');
+      }
+      async function sendWhere() {
+        if (state.whereSent) return;
+        const token = generation; state.whereSent = true; chatHero.classList.add('compact'); addMessage('Where does it all go?', 'user');
+        await wait(360); if (!valid(token)) return;
+        addMessage('Subscriptions. They crept up all year.', 'penny-message');
+        setChartActive(11, false); chartValue.textContent = money(24); chartSubtitle.textContent = 'a month, 4× January'; reveal(chartCard); animateNumber(chartValue, 96, 0, 760);
+        await wait(520); if (!valid(token)) return; scrollToElement(chartCard);
+        await wait(520); if (!valid(token)) return; reveal(reviewPill); scrollToElement(reviewPill);
+      }
+      async function sendSplitDinner() {
+        if (state.whereSent) return;
+        const token = generation; chatHero.classList.add('compact'); addMessage('Split dinner', 'user');
+        await wait(320); if (valid(token)) addMessage('Who’s joining?', 'penny-message');
+      }
+      function openReview() {
+        if (!reviewPill.classList.contains('visible') || state.canceled || state.canceling) return;
+        state.sheetOpen = true; setExpression(sheetPenny, 'sad'); sheetLayer.inert = false; sheetLayer.classList.add('open'); sheetLayer.setAttribute('aria-hidden', 'false'); chatScreen.inert = true;
+        if (!auto) cancelAllButton.focus({ preventScroll: true });
+      }
+      function closeReview(restoreFocus = true) {
+        if (!state.sheetOpen) return;
+        if (sheetLayer.contains(document.activeElement)) document.activeElement.blur();
+        state.sheetOpen = false; sheetLayer.classList.remove('open'); sheetLayer.setAttribute('aria-hidden', 'true'); sheetLayer.inert = true; chatScreen.inert = false; reviewSheet.style.transform = '';
+        if (restoreFocus && !auto) reviewButton.focus({ preventScroll: true });
+      }
+      async function cancelAll() {
+        if (state.canceling || state.canceled) return;
+        const token = generation; state.canceling = true; cancelAllButton.disabled = true;
+        const rows = $$('.review-row');
+        for (let index = 0; index < rows.length; index += 1) {
+          const row = rows[index]; row.classList.add('canceled'); $('.review-row-subtitle', row).textContent = 'Cancelled'; animateNumber($('.review-price', row), 0, 2, 480);
+          if (index < rows.length - 1) { await wait(130); if (!valid(token)) return; }
+        }
+        setExpression(sheetPenny, 'joyful'); burstConfetti(sheetPenny, 24); swapText(cancelAllButton, 'All three cancelled');
+        await wait(1050); if (!valid(token)) return;
+        await flyIconsToIsland(token); if (!valid(token)) return;
+        expandIsland();
+        await wait(1500); if (!valid(token)) return;
+        islandMonth.classList.remove('active'); islandYear.classList.add('active');
+        await wait(1400); if (!valid(token)) return;
+        islandCard.classList.remove('open'); islandCard.setAttribute('aria-hidden', 'true'); phoneScreen.classList.remove('island-expanded');
+        await wait(420); if (valid(token)) finishCancellation();
+      }
+      async function flyIconsToIsland(token) {
+        const icons = $$('.review-row .sub-icon'), islandRect = screenRect($('.dynamic-island'));
+        const flights = icons.map((icon, index) => {
+          const rect = screenRect(icon), clone = icon.cloneNode(true); clone.classList.add('flight-icon');
+          clone.style.left = `${rect.left}px`; clone.style.top = `${rect.top}px`; clone.style.width = `${rect.width}px`; clone.style.height = `${rect.height}px`; flightLayer.appendChild(clone);
+          const dx = islandRect.cx - rect.cx + (index - 1) * 12, dy = islandRect.cy - rect.cy;
+          const animation = clone.animate([{ transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 }, { transform: `translate(${dx * 0.55}px, ${dy * 0.45 - 34}px) scale(0.72) rotate(${index % 2 ? 8 : -8}deg)`, opacity: 1, offset: 0.55 }, { transform: `translate(${dx}px, ${dy}px) scale(0.18) rotate(0deg)`, opacity: 0.2 }], { duration: reducedMotion.matches ? 0 : 680, delay: reducedMotion.matches ? 0 : index * 70, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' });
+          return animation.finished.catch(() => {}).then(() => clone.remove());
+        });
+        closeReview(false); await Promise.all(flights); if (!valid(token)) flightLayer.replaceChildren();
+      }
+      function expandIsland() {
+        islandMonth.classList.add('active'); islandYear.classList.remove('active'); phoneScreen.classList.add('island-expanded'); islandCard.classList.add('open'); islandCard.setAttribute('aria-hidden', 'false');
+        $$('.island-penny').forEach(penny => setExpression(penny, 'joyful')); burstConfetti($('.dynamic-island'), 14);
+      }
+      function finishCancellation() {
+        if (state.canceled) return;
+        state.canceling = false; state.canceled = true; chartCanceled = true; chartCard.classList.add('updated');
+        const decDots = $$('.chart-column.dec .chart-dot'), keep = Math.max(1, Math.round(decDots.length * 35 / 96));
+        decDots.forEach((dot, index) => {
+          const fromBottom = index + 1;
+          dot.classList.toggle('saved', fromBottom <= keep); dot.classList.toggle('removed', fromBottom > keep);
+        });
+        setChartActive(11, false); chartValue.textContent = money(96); chartSubtitle.textContent = 'a month from now on'; animateNumber(chartValue, 35, 0, 780);
+        reviewPill.classList.add('canceled'); reviewLabel.textContent = '3 cancelled';
+        addMessage('That’s $61 back every month. What should it do?', 'penny-message'); setReplies(['Save it', 'Invest it', 'Pay my card']); setExpression(chatPenny, 'neutral'); scrollToElement(chartCard);
+      }
+      async function sendSave() {
+        if (!state.canceled || state.saveSent) return;
+        const token = generation; state.saveSent = true; addMessage('Save it', 'user');
+        await wait(360); if (!valid(token)) return;
+        savingsSlider.value = '1'; updateSavings(1, false, false); reveal(savingsCard);
+        await wait(420); if (valid(token)) scrollToElement(savingsCard);
+      }
+      function futureValue(years) {
+        const monthlyRate = 0.04 / 12;
+        return 61 * ((Math.pow(1 + monthlyRate, 12 * years) - 1) / monthlyRate);
+      }
+      function updateSavings(years, animate = true, fillBars = true) {
+        const value = futureValue(years), label = `${Number.isInteger(years) ? years : years.toFixed(2).replace(/0$/, '')} ${years === 1 ? 'year' : 'years'}`;
+        savingsTimeframe.textContent = label; savingsSlider.setAttribute('aria-valuetext', label);
+        if (animate) animateNumber(savingsValue, value, 0, 260); else savingsValue.textContent = money(value);
+        $$('.savings-bar-fill', savingsBars).forEach((fill, index) => {
+          const ratio = fillBars ? futureValue(years * (index + 1) / 12) / value : 0;
+          fill.style.transform = `scaleY(${Math.max(0, Math.min(1, ratio))})`;
+        });
+      }
+      async function autoScrubChart() {
+        const token = generation;
+        if (!chartCard.classList.contains('visible')) return;
+        const columns = $$('.chart-column');
+        for (let index = 0; index < columns.length; index += 1) {
+          if (!valid(token) || !auto) return;
+          setChartActive(index);
+          if (index % 3 === 0) showElementTouch(columns[index]);
+          await wait(90);
+        }
+        if (valid(token)) setChartActive(11);
+      }
+      async function autoScrubSavings() {
+        const token = generation;
+        if (!savingsCard.classList.contains('visible')) return;
+        const sliderRect = screenRect(savingsSlider);
+        for (let step = 0; step <= 16; step += 1) {
+          if (!valid(token) || !auto) return;
+          const years = 1 + step / 4; savingsSlider.value = String(years); updateSavings(years, step % 4 === 0, true);
+          showTouch(sliderRect.left + sliderRect.width * (step / 16), sliderRect.cy); await wait(70);
+        }
+      }
+      async function startSaving() {
+        if (state.saving || !state.saveSent) return;
+        const token = generation; state.saving = true; startSavingButton.disabled = true;
+        const start = screenRect(startSavingButton); showHome('joyful', true); balanceValue.textContent = money(4157.40, 2);
+        const target = screenRect(homePenny);
+        if (!reducedMotion.matches) {
+          const coin = document.createElement('div'); coin.className = 'saving-coin'; coin.textContent = '$'; coin.style.left = `${start.cx}px`; coin.style.top = `${start.cy}px`; flightLayer.appendChild(coin);
+          const dx = target.cx - start.cx, dy = target.cy - start.cy;
+          const animation = coin.animate([{ transform: 'translate(-50%, -50%) scale(0.85)', opacity: 0 }, { transform: `translate(calc(-50% + ${dx * 0.45}px), calc(-50% + ${dy * 0.55 - 44}px)) scale(1.12)`, opacity: 1, offset: 0.55 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.42)`, opacity: 0.2 }], { duration: 780, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' });
+          try { await animation.finished; } catch {} coin.remove();
+        }
+        if (!valid(token)) return;
+        burstConfetti(homePenny, 28); animateNumber(balanceValue, 4218.40, 2, 850);
+      }
+      function resetPrototype() {
+        if (sheetLayer.contains(document.activeElement)) document.activeElement.blur();
+        generation += 1; numberFrames.forEach(frame => cancelAnimationFrame(frame)); numberFrames.clear();
+        phoneScreen.getAnimations({ subtree: true }).forEach(animation => animation.cancel()); flightLayer.replaceChildren(); confettiLayer.replaceChildren();
+        Object.assign(state, { screen: 'home', whereSent: false, sheetOpen: false, canceling: false, canceled: false, saveSent: false, saving: false });
+        chartCanceled = false; chartIndex = 11; scrubbingChart = false; sheetDrag = null;
+        homeScreen.classList.add('active'); homeScreen.classList.remove('celebrating'); homeScreen.setAttribute('aria-hidden', 'false'); homeScreen.inert = false;
+        chatScreen.classList.remove('active'); chatScreen.setAttribute('aria-hidden', 'true'); chatScreen.inert = true;
+        sheetLayer.classList.remove('open'); sheetLayer.setAttribute('aria-hidden', 'true'); sheetLayer.inert = true; reviewSheet.style.transform = '';
+        islandCard.classList.remove('open'); islandCard.setAttribute('aria-hidden', 'true'); islandMonth.classList.add('active'); islandYear.classList.remove('active'); phoneScreen.classList.remove('island-expanded');
+        setExpression(homePenny, 'neutral'); setExpression(chatPenny, 'neutral'); setExpression(sheetPenny, 'sad'); homePenny.style.visibility = ''; chatPenny.style.visibility = '';
+        homeBubble.textContent = 'Morning, Sam!'; balanceValue.textContent = money(4218.40, 2); messages.replaceChildren(); chatHero.classList.remove('compact');
+        chartCard.classList.remove('visible', 'updated'); reviewPill.classList.remove('visible', 'canceled'); savingsCard.classList.remove('visible'); reviewLabel.textContent = '3 you never open';
+        chartCard.inert = true; reviewPill.inert = true; savingsCard.inert = true;
+        chartValue.textContent = money(96); chartSubtitle.textContent = 'a month, 4× January'; $$('.chart-column.dec .chart-dot').forEach(dot => dot.classList.remove('removed', 'saved')); setChartActive(11, false);
+        $$('.review-row').forEach(row => { row.classList.remove('canceled'); $('.review-price', row).textContent = money(Number(row.dataset.price), 2); });
+        const subtitles = ['Last opened Sep 14', 'Last opened Jul 2', '2% full'];
+        $$('.review-row-subtitle').forEach((subtitle, index) => { subtitle.textContent = subtitles[index]; });
+        cancelAllButton.disabled = false; cancelAllButton.textContent = 'Cancel all three'; startSavingButton.disabled = false; savingsSlider.value = '1'; updateSavings(1, false, false);
+        setReplies(['Where does it all go?', 'Split dinner']); chatScroll.scrollTop = 0;
+        $('#nav-home').classList.add('active'); $('#nav-home').setAttribute('aria-current', 'page'); $('#nav-penny').classList.remove('active'); $('#nav-penny').removeAttribute('aria-current'); $('#nav-chart').classList.remove('active');
+        demoProgress.style.transform = 'scaleX(0)'; demoTime.textContent = '0s / 18s';
+      }
+      function updateDemoControl() {
+        demoToggleIcon.setAttribute('href', auto ? '#i-pause' : '#i-play'); demoToggleLabel.textContent = auto ? 'Pause demo' : 'Play demo';
+        demoToggle.setAttribute('aria-label', auto ? 'Pause auto demo' : 'Play auto demo'); demoToggle.disabled = reducedMotion.matches;
+        if (reducedMotion.matches) demoToggleLabel.textContent = 'Motion reduced';
+      }
+      function pauseAuto() {
+        if (!auto) return;
+        auto = false; generation += 1; cancelAnimationFrame(autoFrame); updateDemoControl();
+      }
+      const timeline = [
+        { at: 1300, run: () => { setExpression(homePenny, 'sad'); swapText(homeBubble, "You're overpaying $61 a month."); } },
+        { at: 2200, run: () => openChat() },
+        { at: 3100, run: () => autoTap('[data-reply="Where does it all go?"]', sendWhere) },
+        { at: 4700, run: () => autoScrubChart() },
+        { at: 6800, run: () => autoTap('#review-button', openReview) },
+        { at: 7600, run: () => autoTap('#cancel-all', cancelAll) },
+        { at: 13600, run: () => autoTap('[data-reply="Save it"]', sendSave) },
+        { at: 14500, run: () => autoScrubSavings() },
+        { at: 15900, run: () => autoTap('#start-saving', startSaving) },
+        { at: 17350, run: () => softLoopReset() }
+      ];
+      async function waitForElement(selector, token) {
+        for (let attempt = 0; attempt < 30; attempt += 1) {
+          if (!valid(token) || !auto) return null;
+          const element = $(selector); if (element && element.getClientRects().length) return element; await wait(60);
+        }
+        return null;
+      }
+      async function autoTap(selector, action) {
+        const token = generation, element = await waitForElement(selector, token);
+        if (!element || !valid(token) || !auto) return;
+        isAutoAction = true; showElementTouch(element); element.classList.add('pressed'); await wait(120); element.classList.remove('pressed');
+        if (!valid(token) || !auto) { isAutoAction = false; return; }
+        const result = action(); isAutoAction = false; await result;
+      }
+      async function softLoopReset() {
+        const token = generation;
+        if (!reducedMotion.matches) homeScreen.animate([{ opacity: 1 }, { opacity: 0.3 }, { opacity: 1 }], { duration: 620, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' });
+        await wait(300); if (!valid(token)) return;
+        homeScreen.classList.remove('celebrating'); setExpression(homePenny, 'neutral'); homeBubble.textContent = 'Morning, Sam!'; balanceValue.textContent = money(4218.40, 2);
+      }
+      function autoTick(now) {
+        if (!auto) return;
+        const elapsed = now - loopStart;
+        while (eventIndex < timeline.length && elapsed >= timeline[eventIndex].at) {
+          const event = timeline[eventIndex]; eventIndex += 1; Promise.resolve(event.run()).catch(() => {});
+        }
+        const progress = Math.min(1, elapsed / loopDuration); demoProgress.style.transform = `scaleX(${progress})`; demoTime.textContent = `${Math.min(18, Math.floor(elapsed / 1000))}s / 18s`;
+        if (elapsed >= loopDuration) { resetPrototype(); loopStart = now; eventIndex = 0; }
+        autoFrame = requestAnimationFrame(autoTick);
+      }
+      function startAuto() {
+        pauseAuto(); resetPrototype(); updateDemoControl(); if (reducedMotion.matches) return;
+        auto = true; loopStart = performance.now(); eventIndex = 0; updateDemoControl(); autoFrame = requestAnimationFrame(autoTick);
+      }
+      function handleReply(event) {
+        const button = event.target.closest('[data-reply]'); if (!button) return;
+        const reply = button.dataset.reply;
+        if (reply === 'Where does it all go?') sendWhere();
+        else if (reply === 'Save it') sendSave();
+        else if (reply === 'Split dinner') sendSplitDinner();
+        else { addMessage(reply, 'user'); setReplies(['Save it', 'Invest it', 'Pay my card']); }
+      }
+      function resizePhone() {
+        const scale = Math.max(0.55, Math.min(1, (window.innerWidth - 32) / 413, (window.innerHeight - 116) / 872));
+        const phoneScale = $('#phone-scale'), viewport = $('#phone-viewport'); phoneScale.style.transform = `scale(${scale})`; viewport.style.width = `${413 * scale}px`; viewport.style.height = `${872 * scale}px`;
+      }
+      buildChart(); buildSavingsBars(); resetPrototype(); updateDemoControl(); resizePhone(); window.addEventListener('resize', resizePhone);
+      $('#nav-penny').addEventListener('click', openChat);
+      $('#nav-chart').addEventListener('click', async () => { await openChat(); if (!state.whereSent) await sendWhere(); scrollToElement(chartCard); });
+      $('#nav-search').addEventListener('click', async () => { await openChat(); $('#message-field').focus({ preventScroll: true }); });
+      $('#nav-home').addEventListener('click', () => showHome()); quickReplies.addEventListener('click', handleReply);
+      $('#message-field').addEventListener('click', () => {
+        quickReplies.scrollTo({ left: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+        $$('.reply-chip', quickReplies).forEach((chip, index) => { if (!reducedMotion.matches) chip.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 280, delay: index * 60 }); });
+      });
+      reviewButton.addEventListener('click', openReview); cancelAllButton.addEventListener('click', cancelAll);
+      $('#sheet-backdrop').addEventListener('click', () => { if (!state.canceling) closeReview(); }); $('#sheet-handle').addEventListener('click', () => { if (!state.canceling) closeReview(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && state.sheetOpen && !state.canceling) closeReview(); });
+      dotChart.addEventListener('pointerdown', event => { scrubbingChart = true; dotChart.setPointerCapture(event.pointerId); setChartActive(chartIndexFromPointer(event)); });
+      dotChart.addEventListener('pointermove', event => { if (scrubbingChart) setChartActive(chartIndexFromPointer(event)); });
+      dotChart.addEventListener('pointerup', event => { scrubbingChart = false; if (dotChart.hasPointerCapture(event.pointerId)) dotChart.releasePointerCapture(event.pointerId); });
+      dotChart.addEventListener('pointercancel', () => { scrubbingChart = false; });
+      dotChart.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); setChartActive(chartIndex + (event.key === 'ArrowRight' ? 1 : -1)); }
+      });
+      savingsSlider.addEventListener('input', () => updateSavings(Number(savingsSlider.value), true, true)); startSavingButton.addEventListener('click', startSaving);
+      demoToggle.addEventListener('click', () => auto ? pauseAuto() : startAuto()); $('#demo-replay').addEventListener('click', startAuto); $('#demo-controls').addEventListener('pointerenter', pauseAuto);
+      $('#prototype').addEventListener('focusin', () => { if (!isAutoAction) pauseAuto(); });
+      phoneShell.addEventListener('pointerdown', event => {
+        pauseAuto(); const scale = phoneScreen.getBoundingClientRect().width / phoneScreen.offsetWidth, parent = phoneScreen.getBoundingClientRect();
+        showTouch((event.clientX - parent.left) / scale, (event.clientY - parent.top) / scale);
+      }, { capture: true });
+      $('#sheet-handle').addEventListener('pointerdown', event => {
+        if (state.canceling) return;
+        sheetDrag = { y: event.clientY, time: performance.now(), current: 0 }; $('#sheet-handle').setPointerCapture(event.pointerId);
+      });
+      $('#sheet-handle').addEventListener('pointermove', event => {
+        if (!sheetDrag) return;
+        sheetDrag.current = Math.max(0, event.clientY - sheetDrag.y); reviewSheet.style.transform = `translateY(${sheetDrag.current}px)`;
+      });
+      $('#sheet-handle').addEventListener('pointerup', event => {
+        if (!sheetDrag) return;
+        const velocity = sheetDrag.current / Math.max(1, performance.now() - sheetDrag.time), dismiss = sheetDrag.current > 110 || velocity > 0.11;
+        sheetDrag = null; if ($('#sheet-handle').hasPointerCapture(event.pointerId)) $('#sheet-handle').releasePointerCapture(event.pointerId);
+        if (dismiss) closeReview(); else reviewSheet.style.transform = '';
+      });
+      reducedMotion.addEventListener('change', () => { pauseAuto(); updateDemoControl(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAuto(); });
+      startAuto();
+    })();
+  </script>
+</body>
+</html>
